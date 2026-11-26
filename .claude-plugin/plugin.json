@@ -1,0 +1,10 @@
+{
+  "name": "qa",
+  "displayName": "QA Agents",
+  "version": "0.2.0",
+  "description": "A team of QA agents (planning, test design, API, UI, DB, triage, bugs, reporting) that onboard your project and work through human approval gates.",
+  "author": { "name": "Samin Zaman" },
+  "repository": "https://github.com/Samin-Zaman1/AI-Agents-For_QA",
+  "license": "MIT",
+  "keywords": ["qa", "testing", "playwright", "test-automation", "jira", "postman", "human-in-the-loop"]
+}

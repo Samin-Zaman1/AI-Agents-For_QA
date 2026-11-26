@@ -1,0 +1,13 @@
+{
+  "name": "qa-agents",
+  "owner": { "name": "Samin Zaman" },
+  "description": "QA Agents for Claude Code: AI QA agents for every stage of testing, with a human approval at each step.",
+  "plugins": [
+    {
+      "name": "qa",
+      "source": "./",
+      "description": "Onboard your project, then plan, design, automate (Playwright + TypeScript first), run, triage and report, with approval gates the hooks enforce.",
+      "category": "testing"
+    }
+  ]
+}

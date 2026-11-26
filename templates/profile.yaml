@@ -1,0 +1,71 @@
+# .qa/profile.yaml: how the QA agents tailor their work to this project.
+# The onboarding agent (/qa:onboard) fills this in. You review it and approve it with /qa:approve profile.
+# Store env var NAMES only, never secret values.
+
+project:
+  name: my-app
+  description: One or two sentences on what the product does and who uses it.
+  repo: https://github.com/org/my-app
+  domain_terms: .qa/knowledge/glossary.md
+
+stack:
+  languages: [typescript]
+  frontend: next.js
+  backend: next.js api routes
+  orm: prisma
+  package_manager: npm
+
+environments:
+  - name: local
+    base_url: http://localhost:3000
+    protected: false
+  - name: staging
+    base_url: https://staging.example.com
+    protected: false
+  - name: production
+    base_url: https://example.com
+    protected: true          # agents must never run tests or send requests here
+
+automation:
+  adapter: playwright-ts     # stack adapter used to write and run test code
+  test_paths: [tests/e2e, tests/api]   # writes here are gated (need G3 design approved)
+  conventions: .qa/knowledge/conventions.md
+  commands:
+    typecheck: npm run typecheck
+    unit: npm test
+    e2e: npx playwright test
+    api: npx playwright test --project=api
+  reporter: json             # adapters parse this format for triage
+
+api:
+  source: route-discovery    # openapi | postman | route-discovery
+  spec: null                 # path or URL when source is openapi
+  base_path: /api
+  auth: .qa/knowledge/api-auth.md
+  endpoint_map: .qa/knowledge/api-map.md
+  unsafe_endpoints:          # never called without explicit human approval
+    - POST /api/setup/seed
+
+database:
+  engine: postgresql
+  readonly_url_env: QA_DATABASE_URL_READONLY   # env var with a READ-ONLY connection string
+  schema_source: prisma/schema.prisma
+  schema_summary: .qa/knowledge/db-schema.md
+
+integrations:
+  jira:
+    enabled: true
+    site: your-site.atlassian.net
+    project_key: PROJ
+    bug_issue_type: Bug
+  postman:
+    enabled: true
+    workspace: My Workspace
+    collection: null
+
+existing_tests:
+  unit: vitest
+  component: vitest + testing-library
+  db: vitest + pglite
+  e2e: playwright
+  notes: Summarise what already exists so agents add to it rather than duplicate it.

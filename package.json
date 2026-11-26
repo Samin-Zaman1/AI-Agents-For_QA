@@ -1,0 +1,12 @@
+{
+  "name": "qa-agents-plugin",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Development scripts for the QA Agents Claude Code plugin. The plugin itself has no runtime dependencies.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT"
+}
